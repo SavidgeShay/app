@@ -1,0 +1,32 @@
+{
+  "summary": "Full e2e testing of NEXUS-OSINT (Ontario Canada OSINT investigation app). Backend: 18/18 pytest tests passed covering health, investigate creation, validation (400 + 422), all required response fields (Sherlock 36 platforms, Harvester emails/subdomains/hosts, 14 Google dorks with real google.com URLs and URL-encoded names, 15 Canada records with verified Canadian gov/legal domains and URL-encoded queries, Spiderfoot findings, Maltego graph nodes/links, terminal log), list (sorted desc, no _id leak), get-by-id (success + 404), delete (success + 404), and /api/canada-sources. Frontend: Dashboard hero + target form load with cyberpunk theme, all 9 input fields (full_name, username, email, phone, birth_date, hour, minute, second, location) accept input, scan button navigates to /investigation/:id, all 8 widgets (summary-hud, relationship-graph, sherlock-results, harvester-results, spiderfoot-results, terminal-log, google-dorks, canada-sources) render. Export JSON + Markdown both trigger downloads with proper filenames. /history page lists past investigations and delete action works. Mobile viewport (393x851) renders the dashboard form acceptably.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Investigation page - RELATIONAL_MAP", "issues": ["Node text labels overlap heavily near the TARGET node when many social-found nodes cluster (visible on 1920px viewport). Consider increasing graph repulsion, label collision avoidance, or hiding labels until hover for better readability."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_osint_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: improve RelationshipGraph label layout (collision/anti-overlap) so Sherlock cluster labels are readable on desktop."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 567 lines — borderline acceptable but could be split into routes/, services/ (osint engines), models/ for maintainability if it grows.",
+    "run_harvester_scan uses hash() (non-deterministic across processes due to PYTHONHASHSEED). Consider hashlib for reproducible email permutation order.",
+    "build_google_dorks: silently filters dorks containing empty quotes when name missing; user has no visibility into which were dropped — fine for now.",
+    "@app.on_event('shutdown') is deprecated in FastAPI; consider lifespan handler.",
+    "MongoDB _id is correctly excluded via projection {'_id': 0} in all read endpoints and explicitly popped after insert — good practice."
+  ],
+  "updated_files": ["/app/backend/tests/test_osint_api.py"],
+  "success_rate": {"backend": "100% (18/18)", "frontend": "100% on tested flows"},
+  "test_credentials": "N/A — no auth in this app",
+  "seed_data_creation": "Test investigations created with 'TEST_' prefixed full_name (e.g. 'TEST_John Smith', 'TEST_DeleteMe Inc') for easy identification. Several remain in DB; cleanup via DELETE /api/investigations/{id} works.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend stable and exposes /api/ root, /api/investigate (POST), /api/investigations (GET list), /api/investigations/{id} (GET/DELETE), /api/canada-sources (GET). 36 Sherlock platforms and 15 Canada sources are hardcoded constants. OSINT engines are mocked but produce real clickable URLs. Frontend has all data-testids documented in /app/frontend/src/. Use test_osint_api.py as regression suite."
+}
