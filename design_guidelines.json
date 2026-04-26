@@ -1,0 +1,124 @@
+{
+  "theme": "dark",
+  "archetype": "7 (Electric & Neon)",
+  "vibe": "Cyberpunk hacker chick, highly technical, futuristic HUD, dystopian, covert, Ontario Canada OSINT ops.",
+  "typography": {
+    "headings": {
+      "family": "Unbounded",
+      "style": "tracking-tight uppercase font-black",
+      "fallback": "Chivo, system-ui",
+      "import_url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&display=swap"
+    },
+    "body": {
+      "family": "JetBrains Mono",
+      "style": "tracking-wide text-sm font-light",
+      "fallback": "Roboto Mono, monospace",
+      "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;700&display=swap"
+    }
+  },
+  "colors": {
+    "background": "#03030A",
+    "surface": "#0C0D1C",
+    "surface_glass": "bg-[#0C0D1C]/80 backdrop-blur-xl border border-cyan-500/30",
+    "primary": "#FF007F",
+    "primary_glow": "drop-shadow-[0_0_12px_rgba(255,0,127,0.8)]",
+    "secondary": "#00F0FF",
+    "secondary_glow": "drop-shadow-[0_0_12px_rgba(0,240,255,0.8)]",
+    "text": {
+      "main": "#E2E8F0",
+      "muted": "#64748B",
+      "terminal": "#00FF41"
+    },
+    "accent": "#FFEA00",
+    "danger": "#FF2A2A",
+    "success": "#00FF41"
+  },
+  "layout": {
+    "strategy": "The 'Control Room' Grid (Mode B)",
+    "container": "w-full max-w-[1920px] mx-auto p-4 md:p-6",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4 auto-rows-min",
+    "spacing": "Dense padding (p-4 or p-6) inside widget containers for high data density, fitting a HUD terminal interface."
+  },
+  "surfaces": {
+    "card": "bg-[#05060F] border border-[#00F0FF]/30 shadow-[inset_0_0_20px_rgba(0,240,255,0.02)] text-[#E2E8F0] relative overflow-hidden rounded-none clip-path-slant",
+    "card_hover": "hover:border-[#FF007F]/60 hover:shadow-[0_0_15px_rgba(255,0,127,0.15)_inset] transition-all duration-300",
+    "button": "bg-transparent border border-[#00F0FF] text-[#00F0FF] hover:bg-[#00F0FF]/10 hover:shadow-[0_0_10px_rgba(0,240,255,0.5)] transition-all uppercase tracking-widest text-xs py-2 px-4 rounded-none clip-path-slant",
+    "button_primary": "bg-[#FF007F]/10 border border-[#FF007F] text-[#FF007F] hover:bg-[#FF007F]/30 hover:shadow-[0_0_15px_rgba(255,0,127,0.6)] uppercase tracking-widest text-xs py-2 px-4 font-bold rounded-none clip-path-slant",
+    "input": "bg-black/80 border-0 border-b-2 border-[#00F0FF]/40 text-[#00F0FF] focus:ring-0 focus:border-[#FF007F] focus:outline-none transition-colors font-mono font-bold rounded-none placeholder:text-[#00F0FF]/30"
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-out",
+    "entrance": "fade-in slide-in-from-bottom-4 duration-500",
+    "glitch_effect": "animate-pulse"
+  },
+  "visual_enhancers": {
+    "scanlines": "absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%] z-50 mix-blend-overlay opacity-20",
+    "grid_bg": "background-image: linear-gradient(to right, #00f0ff 1px, transparent 1px), linear-gradient(to bottom, #00f0ff 1px, transparent 1px); background-size: 40px 40px; opacity: 0.05;",
+    "cut_corners": "clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);"
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "duotone or bold weight. Always colored in #00F0FF or #FF007F to match HUD."
+  },
+  "images": [
+    {
+      "category": "background",
+      "url": "https://images.unsplash.com/photo-1674159057061-394f68e750a5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBjaXR5JTIwbmlnaHR8ZW58MHx8fHwxNzc3MTc1NTUzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Cyberpunk city night",
+      "usage": "Use as a very low opacity (10%) background behind the entire dashboard dashboard container"
+    },
+    {
+      "category": "avatar",
+      "url": "https://images.pexels.com/photos/5380610/pexels-photo-5380610.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Female hacker / mystery user silhouette",
+      "usage": "User profile avatar / Target identity placeholder image in the OSINT results widget"
+    },
+    {
+      "category": "visualization",
+      "url": "https://images.unsplash.com/photo-1762279389083-abf71f22d338?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxkYXRhJTIwbmV0d29yayUyMGdyYXBoJTIwdmlzdWFsaXphdGlvbnxlbnwwfHx8fDE3NzcxNzU1NTN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Network visualization background",
+      "usage": "Placeholder for the Maltego graph background"
+    }
+  ],
+  "components_and_features": [
+    {
+      "name": "OSINT Target Input Form",
+      "description": "Precise targeting form for date/time of birth and location.",
+      "fields": "Date Picker, Hour (0-23), Minute (0-59), Second (0-59), Location of Birth, Target Name/Alias.",
+      "style": "Terminal-style form. Labels should look like CLI prompts `> ENTER_TARGET_DOB:`. Inputs are transparent with glowing bottom borders."
+    },
+    {
+      "name": "Maltego-Style Relationship Graph",
+      "description": "Central dashboard widget to display OSINT results mapping (Spiderfoot, theHarvester, Sherlock outputs).",
+      "library": "react-force-graph-2d",
+      "style": "Nodes: Glowing #00F0FF (Social) or #FF007F (Identity). Links: thin rgba(0,240,255,0.4) lines. Deep dark background."
+    },
+    {
+      "name": "LyraR / LyraS Style HUD Widgets",
+      "description": "Custom widget containers mimicking advanced futuristic HUD panels.",
+      "style": "Sharp corners, cut/clipped edges (`clip-path-slant`), 1px glowing neon borders, visible scanline textures on background."
+    },
+    {
+      "name": "Live Terminal Scraping Monitor",
+      "description": "Real-time log output simulating the OSINT scraping.",
+      "style": "Monospace font (`JetBrains Mono`), typewriter text entrance, classic hacker green `#00FF41` text for success, `#FF2A2A` for fails."
+    },
+    {
+      "name": "Ontario Canada OSINT Panel",
+      "description": "Specific widget displaying Canadian records (e.g., start.me/CANADIAN OSINT).",
+      "style": "Use a stylized Canadian Maple Leaf icon (Phosphor icon) combined with cyber styling."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Install `@phosphor-icons/react` for technical, dense iconography.",
+    "Install `react-force-graph-2d` for the Maltego-style relationship map visualization.",
+    "Import Unbounded and JetBrains Mono fonts from Google Fonts in index.html or globals.css.",
+    "Do NOT use generic rounded Shadcn cards. Override ALL cards with sharp edges (`rounded-none`), use CSS `clip-path` for cut corners (simulate LyraR/LyraS widgets), and 1px borders of `border-[#00F0FF]/30`.",
+    "Create a 'Scanlines' UI component that acts as a `pointer-events-none fixed inset-0 z-[100]` overlay to give a CRT screen effect.",
+    "Build a custom form for Precise Birthday (Date, Hour, Minute, Second, Location) mimicking a hacker terminal input sequence.",
+    "Mock the OSINT scraping logic (Sherlock, Spiderfoot, theHarvester, Google Dorks) returning structured JSON graph data to feed into the force graph.",
+    "Implement a 'Generate Report' CTA button that is highly prominent, using the `button_primary` styling (#FF007F).",
+    "Ensure every interactive element has a `data-testid` attribute (e.g., `data-testid=\"target-input-submit\"`).",
+    "Add a subtle glowing CSS background grid for the dashboard workspace."
+  ]
+}
